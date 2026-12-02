@@ -1,0 +1,1 @@
+se ejecuta con sudo ./install.sh
