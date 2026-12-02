@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail  # -E: el trap ERR también aplica dentro de funciones
 cd "$(dirname "$(readlink -f "$0")")"
-source lib/common.sh
-source stages/prepare.sh
+source ./lib/common.sh
+source ./first-stages/prepare.sh
 
 trap 'die "Falló el paso: ${CURRENT_STEP:-?} (línea $LINENO). Corrige y vuelve a ejecutar."' ERR
 mkdir -p "$STATE_DIR" "$BACKUP_DIR"; touch "$LOG_FILE"
